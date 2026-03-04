@@ -1,0 +1,56 @@
+{
+  "prompt_id": 54,
+  "messages": [
+    {
+      "role": "user",
+      "content": "where do i live?"
+    },
+    {
+      "role": "assistant",
+      "content": "You live in Mumbai, which is a major city located in the state of Maharashtra, India."
+    },
+    {
+      "role": "user",
+      "content": "any intrust of me yk?"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, I know that you have interests in AI and startups. If you have any specific questions or topics related to those areas that you'd like to explore, feel free to ask!"
+    },
+    {
+      "role": "user",
+      "content": "good"
+    }
+  ],
+  "metadata": {
+    "userId": "d6c55bb6-51cd-4faf-bfbb-fe148828d897",
+    "conversationId": "15890a8e-2f5d-4212-a60c-55d21c17fe71"
+  },
+  "best": {
+    "provider": "github",
+    "content": "I'm glad you think so! If there's anything specific you'd like to know or discuss, just let me know!",
+    "latencyMs": 1206,
+    "tokens": {
+      "total": 190,
+      "input": 167,
+      "output": 23
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "I'm glad you think so! If there's anything specific you'd like to know or discuss, just let me know!",
+      "latencyMs": 1206,
+      "tokens": {
+        "total": 190,
+        "input": 167,
+        "output": 23
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-04T14:18:16.278Z"
+}

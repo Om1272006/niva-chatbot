@@ -1,0 +1,21 @@
+{
+  "prompt_id": 4,
+  "messages": [
+    {
+      "role": "user",
+      "content": "hi"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": null,
+    "content": "All AI providers are currently unavailable. Please try again later.",
+    "latencyMs": null,
+    "tokens": null,
+    "estimatedCost": 0
+  },
+  "candidates": [],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T21:47:04.422Z"
+}

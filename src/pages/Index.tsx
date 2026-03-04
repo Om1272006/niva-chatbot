@@ -12,7 +12,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useSwipe } from "@/hooks/use-swipe";
 
 const Index = () => {
-  const { messages, isLoading, sendMessage, clearChat, trackInteraction, conversationId } = useChat();
+  const { messages, isLoading, sendMessage, clearChat, loadConversation, trackInteraction, conversationId } = useChat();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const isMobile = useIsMobile();
@@ -63,7 +63,7 @@ const Index = () => {
               <Sidebar
                 onNewChat={() => { clearChat(); if (isMobile) setSidebarOpen(false); }}
                 currentConversationId={conversationId}
-                onSelectConversation={() => {}}
+                onSelectConversation={(id) => { loadConversation(id); if (isMobile) setSidebarOpen(false); }}
               />
             </motion.div>
           )}
@@ -77,7 +77,7 @@ const Index = () => {
           <Sidebar
             onNewChat={clearChat}
             currentConversationId={conversationId}
-            onSelectConversation={() => {}}
+            onSelectConversation={loadConversation}
           />
         </div>
       )}

@@ -1,32 +1,120 @@
 const providers = require('./providers');
-const { scoreCandidates } = require('./scoring');
-const { judgeRank } = require('./judge');
 const logger = require('./logger');
 const { createPromptSession, logModelResponse } = require('./db');
 const { archivePrompt } = require('./archive');
+const { webSearch } = require('./tools/webSearch');
+const { decideToolWithAI } = require('./tools/toolRouter');
+const {
+  loadConversationSummary,
+  upsertConversationSummary,
+  generateConversationSummary,
+} = require('./services/conversationSummary');
+const { loadUserMemory, saveUserMemory } = require('./services/userMemory');
+const {
+  extractUserFacts,
+  extractUserFactsWithAI,
+  generateUserProfileSummaryWithAI,
+} = require('./services/memoryExtractor');
+const { saveVectorMemory, searchVectorMemory } = require('./services/vectorMemory');
+const { makeCacheKey, getCached, setCached } = require('./services/responseCache');
+const { callFastestSuccessful } = require('./services/providerFallback');
+const { logToDiscord } = require('./services/discordLogger');
+const {
+  detectLiveIntent,
+  detectWeatherIntent,
+  detectInfoIntent,
+  applyIndiaContextToSearchQuery,
+  formatSearchResults,
+  applyIndiaContext,
+  prepareHistory,
+  isRefusalResponse,
+} = require('./lib/orchestratorHelpers');
+
+const PRIMARY_PROVIDER = 'github';
+const SEARCH_INJECTION_PREFIX =
+  'Use the following verified India-based live search data to answer accurately.\n\n';
+const SEARCH_INJECTION_SUFFIX = '\n\nProvide a clean summarized answer.';
+
+function buildMemorySystemMessage(memory) {
+  if (!memory || typeof memory !== 'object' || Object.keys(memory).length === 0) return null;
+
+  if (memory.profile_summary) {
+    return {
+      role: 'system',
+      content: `User Profile Summary:\n${memory.profile_summary}\n\nUse this information to personalize your responses, but do not repeat it back unless it is directly relevant.`,
+    };
+  }
+
+  const lines = ['User profile information:'];
+
+  if (memory.city) lines.push(`Location: ${memory.city}`);
+  if (memory.profession) lines.push(`Profession: ${memory.profession}`);
+  if (Array.isArray(memory.interests) && memory.interests.length) {
+    lines.push(`Interests: ${memory.interests.join(', ')}`);
+  }
+  if (memory.goals) lines.push(`Goals: ${memory.goals}`);
+  if (memory.preferences) lines.push(`Preferences: ${memory.preferences}`);
+
+  return {
+    role: 'system',
+    content: `${lines.join(
+      '\n',
+    )}\n\nUse this information to personalize your responses, but do not repeat it back unless it is directly relevant.`,
+  };
+}
+
+function buildVectorContextSystemMessage(memories = []) {
+  if (!Array.isArray(memories) || memories.length === 0) return null;
+  const lines = ['Relevant Past User Context:'];
+  for (const m of memories.slice(0, 5)) {
+    const text = String(m || '').trim();
+    if (text) lines.push(`- ${text}`);
+  }
+  if (lines.length === 1) return null;
+  return {
+    role: 'system',
+    content: `${lines.join('\n')}\n\nUse these as background context if relevant. Do not quote them verbatim.`,
+  };
+}
+
+/**
+ * Call primary model (GitHub) with given messages.
+ */
+async function callPrimaryModel(messages) {
+  if (process.env.MULTI_PROVIDER_FALLBACK === 'true') {
+    const timeoutMs = Number(process.env.PROVIDER_TIMEOUT_MS || 6000);
+    return await callFastestSuccessful(messages, { timeoutMs });
+  }
+
+  const callProvider = providers[PRIMARY_PROVIDER];
+  if (!callProvider) {
+    logger.error('Primary provider github not registered');
+    return null;
+  }
+  try {
+    return await callProvider(messages);
+  } catch (error) {
+    logger.error('Primary provider call failed', { provider: PRIMARY_PROVIDER, error });
+    return null;
+  }
+}
+
+/**
+ * Run Serper search and return formatted string (top 3). India-focused query.
+ */
+async function smartFallbackSearch(searchQuery) {
+  if (!process.env.SERPER_API_KEY) {
+    logger.warn('SERPER_API_KEY not set; skipping web search');
+    return null;
+  }
+  const results = await webSearch(searchQuery);
+  if (!results || results.length === 0) return null;
+  return formatSearchResults(results);
+}
 
 async function orchestrate({ messages = [], metadata = {} }) {
   logger.info('Orchestration started', { metadata });
 
-  const allProviderNames = Object.keys(providers);
-  const requestedProviders = Array.isArray(metadata.activeProviders)
-    ? metadata.activeProviders
-    : null;
-  const compareMode = Boolean(metadata.compareMode);
-  const primaryProvider = (process.env.PRIMARY_PROVIDER || 'openai').toLowerCase();
-  const shadowEvalEnabled = process.env.SHADOW_EVAL === 'true';
-
-  let activeProviders;
-  if (compareMode) {
-    activeProviders =
-      requestedProviders && requestedProviders.length
-        ? requestedProviders.filter(name => providers[name])
-        : allProviderNames;
-  } else {
-    activeProviders = [primaryProvider].filter(name => providers[name]);
-  }
-
-  // Create prompt record first to tie everything together
   const promptRecord = await createPromptSession({
     userId: metadata.userId,
     messages,
@@ -34,126 +122,245 @@ async function orchestrate({ messages = [], metadata = {} }) {
   });
   const promptId = promptRecord?.id || null;
 
-  const sharedScoreMetadata = {
-    userPrompt:
-      messages
-        .filter(m => m.role === 'user')
-        .map(m => m.content)
-        .join('\n\n') || '',
-    messages,
-    metadata,
-  };
+  const userId = metadata.userId || null;
+  const conversationId = metadata.conversationId || null;
+  let memory = userId ? await loadUserMemory(userId) : {};
+  const conversationSummary =
+    conversationId && process.env.CONVERSATION_SUMMARY_ENABLED === 'true'
+      ? await loadConversationSummary(conversationId)
+      : null;
 
-  const settled = await Promise.allSettled(
-    activeProviders.map(name => providers[name](messages)),
-  );
-
-  const successful = [];
-  settled.forEach((result, index) => {
-    const providerName = activeProviders[index];
-    if (result.status === 'fulfilled') {
-      successful.push(result.value);
-    } else {
-      logger.error('Provider call failed', { provider: providerName, error: result.reason });
+  // Auto-learn user facts from the latest user message (AI-first, regex fallback).
+  const lastUserMessage = [...messages].reverse().find(m => m && m.role === 'user');
+  if (lastUserMessage && userId) {
+    let facts = {};
+    try {
+      facts = await extractUserFactsWithAI(lastUserMessage.content || '', {
+        providerCall: providers[PRIMARY_PROVIDER],
+      });
+    } catch (error) {
+      logger.warn('AI memory extraction failed; using regex fallback', { error });
+      facts = {};
     }
-  });
 
-  if (!compareMode && shadowEvalEnabled) {
-    const shadowProviders = allProviderNames.filter(
-      name => !activeProviders.includes(name) && providers[name],
-    );
+    if (!facts || Object.keys(facts).length === 0) {
+      facts = extractUserFacts(lastUserMessage.content || '');
+    }
 
-    const shadowSettled = await Promise.allSettled(
-      shadowProviders.map(name => providers[name](messages)),
-    );
+    if (facts && Object.keys(facts).length) {
+      await saveUserMemory(userId, facts);
 
-    shadowSettled.forEach((result, index) => {
-      const providerName = shadowProviders[index];
-      if (result.status === 'fulfilled') {
-        successful.push(result.value);
-      } else {
-        logger.error('Shadow provider call failed', {
-          provider: providerName,
-          error: result.reason,
+      // Update in-memory copy to avoid an extra DB fetch
+      memory = {
+        ...memory,
+        ...facts,
+        interests: Array.isArray(facts.interests)
+          ? [...new Set([...(memory.interests || []), ...facts.interests])]
+          : memory.interests,
+      };
+
+      // Create a compact AI-written summary to keep prompt size small.
+      try {
+        const summary = await generateUserProfileSummaryWithAI(memory, {
+          providerCall: providers[PRIMARY_PROVIDER],
         });
+        if (summary) {
+          await saveUserMemory(userId, { profile_summary: summary });
+          memory.profile_summary = summary;
+        }
+      } catch (error) {
+        logger.warn('AI memory summary generation failed', { error });
       }
+    }
+  }
+
+  if (userId && process.env.VECTOR_MEMORY_ENABLED === 'true' && lastUserMessage?.content) {
+    await saveVectorMemory(userId, String(lastUserMessage.content));
+  }
+
+  const trimmedHistory = prepareHistory(messages);
+  const rawLastMessage = messages[messages.length - 1]?.content || '';
+  const userLastMessage = rawLastMessage.toLowerCase();
+  const wordCount = (rawLastMessage || '').trim().split(/\s+/).filter(Boolean).length;
+
+  const isWeather = detectWeatherIntent(rawLastMessage);
+  const isInfo = detectInfoIntent(rawLastMessage);
+  const isLive = detectLiveIntent(rawLastMessage);
+  let shouldForceLiveSearch = isWeather || isInfo || isLive;
+
+  if (process.env.TOOL_ROUTER_ENABLED === 'true' && rawLastMessage) {
+    const decision = await decideToolWithAI(rawLastMessage);
+    if (decision?.tool === 'web_search') {
+      shouldForceLiveSearch = true;
+    }
+  }
+
+  const indiaSystemContent = applyIndiaContext(isWeather);
+  let baseMessages = [{ role: 'system', content: indiaSystemContent }];
+
+  // Inject user memory as a system message for personalization.
+  if (userId) {
+    const memorySystem = buildMemorySystemMessage(memory);
+    if (memorySystem) baseMessages.push(memorySystem);
+  }
+
+  if (userId && process.env.VECTOR_MEMORY_ENABLED === 'true') {
+    const vectorMemories = await searchVectorMemory(userId, rawLastMessage, { limit: 5 });
+    const vectorSystem = buildVectorContextSystemMessage(vectorMemories);
+    if (vectorSystem) baseMessages.push(vectorSystem);
+  }
+
+  if (conversationSummary) {
+    baseMessages.push({
+      role: 'system',
+      content: `Conversation Summary:\n${conversationSummary}\n\nUse this summary as context for continuity.`,
     });
   }
 
-  const judgeScores = await judgeRank(sharedScoreMetadata.userPrompt, successful);
+  baseMessages = [...baseMessages, ...trimmedHistory];
 
-  const scoredCandidates = await scoreCandidates({
-    promptText: sharedScoreMetadata.userPrompt,
-    candidates: successful,
-    metadata: sharedScoreMetadata,
-    judgeScores,
-  });
+  let finalMessages = baseMessages;
+  let searchQuery = applyIndiaContextToSearchQuery(rawLastMessage, isWeather);
 
-  const totalCost = scoredCandidates.reduce(
-    (sum, c) => sum + (c.estimatedCost || 0),
-    0,
-  );
+  // Cache only non-live queries (no Serper) to avoid serving stale \"latest\" answers.
+  const cacheEnabled = process.env.RESPONSE_CACHE_ENABLED === 'true';
+  const cacheKey =
+    cacheEnabled && !shouldForceLiveSearch ? makeCacheKey({ userId, message: rawLastMessage, mode: 'chat' }) : null;
+  const cachedBest = cacheKey ? getCached(cacheKey) : null;
+  if (cachedBest?.content) {
+    const cached = {
+      ...cachedBest,
+      provider: cachedBest.provider || 'cache',
+      latencyMs: 0,
+    };
+    await logModelResponse({
+      promptId,
+      provider: cached.provider,
+      content: cached.content,
+      latencyMs: cached.latencyMs,
+      tokens: cached.tokens?.total ?? null,
+      cost: cached.estimatedCost ?? null,
+      score: { totalScore: 0, breakdown: { cached: true } },
+    });
+    return {
+      best: cached,
+      candidates: [cached],
+      scoring_details: { cached: true },
+      prompt_id: promptId,
+      total_cost: cached.estimatedCost || 0,
+    };
+  }
 
-  // Persist all model responses
-  await Promise.all(
-    scoredCandidates.map(c =>
-      logModelResponse({
-        promptId,
-        provider: c.provider,
-        content: c.content,
-        latencyMs: c.latencyMs,
-        tokens: c.tokens?.total ?? null,
-        cost: c.estimatedCost ?? null,
-        score: c.score,
-      }),
-    ),
-  );
-
-  // Choose best by totalScore; if no scoring data, fall back to first
-  let bestCandidate = scoredCandidates[0] || null;
-  for (const c of scoredCandidates) {
-    if (
-      !bestCandidate ||
-      (c.score?.totalScore ?? -Infinity) > (bestCandidate.score?.totalScore ?? -Infinity)
-    ) {
-      bestCandidate = c;
+  if (shouldForceLiveSearch && wordCount > 2 && process.env.SERPER_API_KEY) {
+    const searchText = await smartFallbackSearch(searchQuery);
+    if (searchText) {
+      finalMessages = [
+        ...baseMessages,
+        {
+          role: 'system',
+          content: SEARCH_INJECTION_PREFIX + searchText + SEARCH_INJECTION_SUFFIX,
+        },
+      ];
     }
   }
 
-  logger.info('Orchestration finished', {
-    bestProvider: bestCandidate?.provider,
+  let best = await callPrimaryModel(finalMessages);
+
+  if (best?.content && isRefusalResponse(best.content)) {
+    const searchText = await smartFallbackSearch(searchQuery);
+    if (searchText) {
+      const retryMessages = [
+        ...baseMessages,
+        {
+          role: 'system',
+          content: SEARCH_INJECTION_PREFIX + searchText + SEARCH_INJECTION_SUFFIX,
+        },
+      ];
+      const retryBest = await callPrimaryModel(retryMessages);
+      if (retryBest?.content) best = retryBest;
+    }
+  }
+
+  if (!best || !best.content) {
+    const fallback = {
+      provider: null,
+      content: 'AI provider is currently unavailable. Please try again later.',
+      latencyMs: null,
+      tokens: null,
+      estimatedCost: 0,
+    };
+
+    archivePrompt(promptId, {
+      prompt_id: promptId,
+      messages,
+      metadata,
+      best: fallback,
+      candidates: [],
+      scoring_details: {},
+      total_cost: 0,
+      timestamp: new Date().toISOString(),
+    });
+
+    return {
+      best: fallback,
+      candidates: [],
+      scoring_details: {},
+      prompt_id: promptId,
+      total_cost: 0,
+    };
+  }
+
+  await logModelResponse({
     promptId,
-    totalCost,
+    provider: best.provider,
+    content: best.content,
+    latencyMs: best.latencyMs,
+    tokens: best.tokens?.total ?? null,
+    cost: best.estimatedCost ?? null,
+    score: { totalScore: 0, breakdown: {} },
   });
 
-  const scoringDetails = scoredCandidates.reduce((acc, c) => {
-    acc[c.provider] = c.score;
-    return acc;
-  }, {});
+  // Async Discord log (fire and forget)
+  logToDiscord({
+    promptId,
+    userId,
+    prompt: rawLastMessage,
+    answer: best.content,
+  }).catch(() => {});
 
-  const visibleCandidates =
-    compareMode || shadowEvalEnabled ? scoredCandidates : bestCandidate ? [bestCandidate] : [];
+  if (cacheKey && best?.content) {
+    setCached(cacheKey, best, 10 * 60 * 1000);
+  }
 
-  // Local archive for dev; replace with S3/R2 in production.
+  if (
+    conversationId &&
+    process.env.CONVERSATION_SUMMARY_ENABLED === 'true' &&
+    Array.isArray(messages) &&
+    messages.length >= 20 &&
+    messages.length % 20 === 0
+  ) {
+    const nextSummary = await generateConversationSummary(messages, conversationSummary);
+    if (nextSummary) await upsertConversationSummary(conversationId, nextSummary);
+  }
+
   archivePrompt(promptId, {
     prompt_id: promptId,
     messages,
     metadata,
-    best: bestCandidate,
-    candidates: scoredCandidates,
-    scoring_details: scoringDetails,
-    total_cost: totalCost,
+    best,
+    candidates: [best],
+    scoring_details: {},
+    total_cost: best.estimatedCost || 0,
     timestamp: new Date().toISOString(),
   });
 
   return {
-    best: bestCandidate,
-    candidates: visibleCandidates,
-    scoring_details: scoringDetails,
+    best,
+    candidates: [best],
+    scoring_details: {},
     prompt_id: promptId,
-    total_cost: totalCost,
+    total_cost: best.estimatedCost || 0,
   };
 }
 
 module.exports = orchestrate;
-

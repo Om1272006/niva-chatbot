@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Message, ModelResponse } from "@/lib/types";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Clock, ChevronDown, ChevronUp, Copy, Sparkles } from "lucide-react";
 
@@ -77,8 +78,8 @@ export function MessageBubble({ message, onTrackInteraction }: MessageBubbleProp
         )}
 
         <div className="glass-panel rounded-2xl rounded-tl-md px-4 py-3">
-          <div className="prose prose-sm prose-invert max-w-none text-sm text-foreground">
-            <ReactMarkdown>{message.content}</ReactMarkdown>
+          <div className="prose prose-sm prose-invert max-w-none text-sm text-foreground prose-pre:bg-zinc-900/80 prose-pre:border prose-pre:border-border prose-pre:rounded-lg prose-pre:p-4 prose-code:before:content-none prose-code:after:content-none prose-code:bg-zinc-800/80 prose-code:px-1 prose-code:py-0.5 prose-code:rounded">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{message.content}</ReactMarkdown>
           </div>
 
           <div className="mt-2 flex items-center gap-2 border-t border-border pt-2">
@@ -156,8 +157,8 @@ function OtherResponse({ response, onCopy }: { response: ModelResponse; onCopy: 
             exit={{ opacity: 0, height: 0 }}
             className="mt-2 overflow-hidden"
           >
-            <div className="prose prose-sm prose-invert max-w-none text-sm text-foreground">
-              <ReactMarkdown>{response.content}</ReactMarkdown>
+            <div className="prose prose-sm prose-invert max-w-none text-sm text-foreground prose-pre:bg-zinc-900/80 prose-pre:rounded-lg">
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{response.content}</ReactMarkdown>
             </div>
             <button
               onClick={() => onCopy(response.content)}

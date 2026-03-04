@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Conversation, getSessionId } from "@/lib/types";
-import { Plus, MessageSquare, Trash2, BarChart3, Settings, LogOut } from "lucide-react";
+import { Plus, MessageSquare, Trash2, BarChart3, Settings } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -14,17 +14,26 @@ interface SidebarProps {
 export function Sidebar({ onNewChat, currentConversationId, onSelectConversation }: SidebarProps) {
   const [conversations, setConversations] = useState<Conversation[]>([]);
 
+  const fetchConversations = useCallback(async () => {
+    const { data } = await supabase
+      .from("conversations")
+      .select("*")
+      .eq("session_id", getSessionId())
+      .order("updated_at", { ascending: false });
+    if (data) setConversations(data as Conversation[]);
+  }, []);
+
   useEffect(() => {
-    const fetchConversations = async () => {
-      const { data } = await supabase
-        .from("conversations")
-        .select("*")
-        .eq("session_id", getSessionId())
-        .order("updated_at", { ascending: false });
-      if (data) setConversations(data as Conversation[]);
-    };
     fetchConversations();
-  }, [currentConversationId]);
+  }, [currentConversationId, fetchConversations]);
+
+  const deleteConversation = async (e: React.MouseEvent, id: string) => {
+    e.stopPropagation();
+    const API_URL = import.meta.env.VITE_API_URL || "";
+    await fetch(`${API_URL}/conversations/${id}`, { method: "DELETE" });
+    if (currentConversationId === id) onNewChat();
+    await fetchConversations();
+  };
 
   return (
     <div className="flex h-full w-64 flex-col bg-sidebar">
@@ -42,21 +51,32 @@ export function Sidebar({ onNewChat, currentConversationId, onSelectConversation
         <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">Recent</p>
         <AnimatePresence>
           {conversations.map((conv) => (
-            <motion.button
+            <motion.div
               key={conv.id}
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0 }}
-              onClick={() => onSelectConversation(conv.id)}
-              className={`group flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm transition-colors ${
-                conv.id === currentConversationId
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                  : "text-sidebar-foreground hover:bg-sidebar-accent/50"
-              }`}
+              className="group flex w-full items-center gap-1 rounded-lg text-left text-sm transition-colors"
             >
-              <MessageSquare size={14} className="shrink-0 text-muted-foreground" />
-              <span className="truncate">{conv.title}</span>
-            </motion.button>
+              <button
+                onClick={() => onSelectConversation(conv.id)}
+                className={`flex flex-1 min-w-0 items-center gap-2 rounded-lg px-2 py-2 ${
+                  conv.id === currentConversationId
+                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                    : "text-sidebar-foreground hover:bg-sidebar-accent/50"
+                }`}
+              >
+                <MessageSquare size={14} className="shrink-0 text-muted-foreground" />
+                <span className="truncate">{conv.title || "New chat"}</span>
+              </button>
+              <button
+                onClick={(e) => deleteConversation(e, conv.id)}
+                className="rounded p-1.5 text-muted-foreground opacity-0 hover:bg-destructive/20 hover:text-destructive group-hover:opacity-100"
+                aria-label="Delete chat"
+              >
+                <Trash2 size={14} />
+              </button>
+            </motion.div>
           ))}
         </AnimatePresence>
       </div>

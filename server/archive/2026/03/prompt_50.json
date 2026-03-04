@@ -1,0 +1,39 @@
+{
+  "prompt_id": 50,
+  "messages": [
+    {
+      "role": "user",
+      "content": "where do i live?"
+    }
+  ],
+  "metadata": {
+    "userId": "fda753aa-0e10-4119-a35c-7893dc09fcc3"
+  },
+  "best": {
+    "provider": "github",
+    "content": "You live in Mumbai, which is a major city located in the state of Maharashtra, India.",
+    "latencyMs": 1229,
+    "tokens": {
+      "total": 320,
+      "input": 300,
+      "output": 20
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "You live in Mumbai, which is a major city located in the state of Maharashtra, India.",
+      "latencyMs": 1229,
+      "tokens": {
+        "total": 320,
+        "input": 300,
+        "output": 20
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-04T09:06:25.688Z"
+}

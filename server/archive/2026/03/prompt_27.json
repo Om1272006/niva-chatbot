@@ -1,0 +1,45 @@
+{
+  "prompt_id": 27,
+  "messages": [
+    {
+      "role": "user",
+      "content": "what is this"
+    },
+    {
+      "role": "assistant",
+      "content": "Sorry, something went wrong. Please try again."
+    },
+    {
+      "role": "user",
+      "content": "pakka"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": "github",
+    "content": "\"Pakka\" is a Hindi word often used in India, which means \"certain,\" \"sure,\" or \"solid.\" It can imply that something is definite or reliable. In casual conversations, it might also be used to express agreement or confirmation. If you have a specific context in mind or need more information, feel free to share!",
+    "latencyMs": 3104,
+    "tokens": {
+      "total": 173,
+      "input": 105,
+      "output": 68
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "\"Pakka\" is a Hindi word often used in India, which means \"certain,\" \"sure,\" or \"solid.\" It can imply that something is definite or reliable. In casual conversations, it might also be used to express agreement or confirmation. If you have a specific context in mind or need more information, feel free to share!",
+      "latencyMs": 3104,
+      "tokens": {
+        "total": 173,
+        "input": 105,
+        "output": 68
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T23:57:46.181Z"
+}

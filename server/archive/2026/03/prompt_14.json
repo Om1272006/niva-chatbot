@@ -1,0 +1,37 @@
+{
+  "prompt_id": 14,
+  "messages": [
+    {
+      "role": "user",
+      "content": "aajka weather kya hai"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": "github",
+    "content": "Mujhe maaf kijiye, lekin mujhe real-time weather updates nahi milte. Aap apne sheher ka mausam jaanne ke liye kisi weather website ya mobile app ka istemal kar sakte hain, jahan aapko sabse accurate aur up-to-date jaankari milegi.",
+    "latencyMs": 2523,
+    "tokens": {
+      "total": 81,
+      "input": 13,
+      "output": 68
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "Mujhe maaf kijiye, lekin mujhe real-time weather updates nahi milte. Aap apne sheher ka mausam jaanne ke liye kisi weather website ya mobile app ka istemal kar sakte hain, jahan aapko sabse accurate aur up-to-date jaankari milegi.",
+      "latencyMs": 2523,
+      "tokens": {
+        "total": 81,
+        "input": 13,
+        "output": 68
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T22:51:50.586Z"
+}

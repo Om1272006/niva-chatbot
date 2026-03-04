@@ -1,0 +1,55 @@
+{
+  "prompt_id": 46,
+  "messages": [
+    {
+      "role": "user",
+      "content": "I live in Mumbai"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, the sentence \"I live in Mumbai in India\" is correct. Mumbai is a major city in India, known for its vibrant culture, economy, and diversity. If you have any specific questions about living in Mumbai or need information about the city, feel free to ask!"
+    },
+    {
+      "role": "user",
+      "content": "I am a student"
+    },
+    {
+      "role": "assistant",
+      "content": "That's great! Being a student in Mumbai offers you many opportunities for learning and growth, given the city's rich educational institutions and vibrant culture. If you need assistance with study resources, college information, or anything else related to your studies, just let me know!"
+    },
+    {
+      "role": "user",
+      "content": "I like AI and startups"
+    }
+  ],
+  "metadata": {
+    "userId": "fda753aa-0e10-4119-a35c-7893dc09fcc3"
+  },
+  "best": {
+    "provider": "github",
+    "content": "That's fantastic! Mumbai has a growing startup ecosystem, especially in the tech and AI sectors. There are numerous events, meetups, and incubators that focus on AI and entrepreneurship. If you're looking for resources, networking opportunities, or information on AI startups in Mumbai, I can help with that! Just let me know what you're interested in.",
+    "latencyMs": 2218,
+    "tokens": {
+      "total": 323,
+      "input": 254,
+      "output": 69
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "That's fantastic! Mumbai has a growing startup ecosystem, especially in the tech and AI sectors. There are numerous events, meetups, and incubators that focus on AI and entrepreneurship. If you're looking for resources, networking opportunities, or information on AI startups in Mumbai, I can help with that! Just let me know what you're interested in.",
+      "latencyMs": 2218,
+      "tokens": {
+        "total": 323,
+        "input": 254,
+        "output": 69
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-04T08:56:45.400Z"
+}

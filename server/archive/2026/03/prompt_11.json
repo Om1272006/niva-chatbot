@@ -1,0 +1,77 @@
+{
+  "prompt_id": 11,
+  "messages": [
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "user",
+      "content": "kya hua"
+    },
+    {
+      "role": "user",
+      "content": "hii"
+    },
+    {
+      "role": "user",
+      "content": "hello"
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "assistant",
+      "content": "All AI providers are currently unavailable. Please try again later."
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "assistant",
+      "content": "All AI providers are currently unavailable. Please try again later."
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "assistant",
+      "content": "All AI providers are currently unavailable. Please try again later."
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": "github",
+    "content": "Hello! How can I assist you today?",
+    "latencyMs": 1892,
+    "tokens": {
+      "total": 104,
+      "input": 94,
+      "output": 10
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "Hello! How can I assist you today?",
+      "latencyMs": 1892,
+      "tokens": {
+        "total": 104,
+        "input": 94,
+        "output": 10
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T22:46:59.747Z"
+}

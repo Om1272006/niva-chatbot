@@ -1,0 +1,37 @@
+{
+  "prompt_id": 17,
+  "messages": [
+    {
+      "role": "user",
+      "content": "what is the weather today"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": "github",
+    "content": "To assist you with today's weather, here are some highlights from various locations:\n\n1. **Indianapolis, IN**: Expect rain and patchy fog today, with highs in the upper 40s. There's a near 100% chance of rain. Tonight, the low will be around 45°F. [More details here](https://www.weatherbug.com/weather-forecast/now/indianapolis-in-46202).\n\n2. **Philadelphia, PA**: Showers are expected in the morning, transitioning to cloudy skies in the afternoon. The high will reach 72°F, with winds from the south-southwest at 10 to 15 mph and a 40% chance of rain. [More information available here](https://www.nbcphiladelphia.com/weather/).\n\nFor a broader national and local weather forecast, you can visit [The Weather Channel](https://weather.com/). \n\nIf you need weather information for a specific location, please let me know!",
+    "latencyMs": 6953,
+    "tokens": {
+      "total": 664,
+      "input": 464,
+      "output": 200
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "To assist you with today's weather, here are some highlights from various locations:\n\n1. **Indianapolis, IN**: Expect rain and patchy fog today, with highs in the upper 40s. There's a near 100% chance of rain. Tonight, the low will be around 45°F. [More details here](https://www.weatherbug.com/weather-forecast/now/indianapolis-in-46202).\n\n2. **Philadelphia, PA**: Showers are expected in the morning, transitioning to cloudy skies in the afternoon. The high will reach 72°F, with winds from the south-southwest at 10 to 15 mph and a 40% chance of rain. [More information available here](https://www.nbcphiladelphia.com/weather/).\n\nFor a broader national and local weather forecast, you can visit [The Weather Channel](https://weather.com/). \n\nIf you need weather information for a specific location, please let me know!",
+      "latencyMs": 6953,
+      "tokens": {
+        "total": 664,
+        "input": 464,
+        "output": 200
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T23:08:49.939Z"
+}

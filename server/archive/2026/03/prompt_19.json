@@ -1,0 +1,45 @@
+{
+  "prompt_id": 19,
+  "messages": [
+    {
+      "role": "user",
+      "content": "what is the weather"
+    },
+    {
+      "role": "assistant",
+      "content": "📍 Location: Delhi, Delhi, India  \n🌡 Temperature: 30°C  \n☁ Condition: Hazy sunshine  \n💨 Wind: 13 km/h  \n💧 Humidity: Not specified  \n\nSummary: Current weather in Delhi is warm with hazy sunshine."
+    },
+    {
+      "role": "user",
+      "content": "aajki news batao"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": "github",
+    "content": "आज की प्रमुख खबरें:\n\n1. **मध्य पूर्व संकट**: प्रधानमंत्री मोदी ने पिछले 48 घंटों में 8 विश्व नेताओं से बातचीत की है, जो कि मध्य पूर्व में चल रहे संकट के संदर्भ में महत्वपूर्ण है।\n\n2. **भूकंप**: ईरान में भूकंप के झटके महसूस किए गए हैं, जिससे वहां के हालात पर चिंता बढ़ गई है।\n\n3. **डुबई पर हमला**: ईरान द्वारा डुबई पर हमले की खबर भी सामने आई है, जो कि क्षेत्र में तनाव को बढ़ा सकता है।\n\nइन खबरों के बारे में अधिक जानकारी के लिए आप [Aaj Tak](https://www.aajtak.in/) या [India Today](https://www.indiatoday.in/) पर जा सकते हैं।",
+    "latencyMs": 3736,
+    "tokens": {
+      "total": 567,
+      "input": 402,
+      "output": 165
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "आज की प्रमुख खबरें:\n\n1. **मध्य पूर्व संकट**: प्रधानमंत्री मोदी ने पिछले 48 घंटों में 8 विश्व नेताओं से बातचीत की है, जो कि मध्य पूर्व में चल रहे संकट के संदर्भ में महत्वपूर्ण है।\n\n2. **भूकंप**: ईरान में भूकंप के झटके महसूस किए गए हैं, जिससे वहां के हालात पर चिंता बढ़ गई है।\n\n3. **डुबई पर हमला**: ईरान द्वारा डुबई पर हमले की खबर भी सामने आई है, जो कि क्षेत्र में तनाव को बढ़ा सकता है।\n\nइन खबरों के बारे में अधिक जानकारी के लिए आप [Aaj Tak](https://www.aajtak.in/) या [India Today](https://www.indiatoday.in/) पर जा सकते हैं।",
+      "latencyMs": 3736,
+      "tokens": {
+        "total": 567,
+        "input": 402,
+        "output": 165
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T23:19:27.615Z"
+}

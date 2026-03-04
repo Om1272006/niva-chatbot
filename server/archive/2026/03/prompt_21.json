@@ -1,0 +1,61 @@
+{
+  "prompt_id": 21,
+  "messages": [
+    {
+      "role": "user",
+      "content": "what is the weather"
+    },
+    {
+      "role": "assistant",
+      "content": "📍 Location: Delhi, Delhi, India  \n🌡 Temperature: 30°C  \n☁ Condition: Hazy sunshine  \n💨 Wind: 13 km/h  \n💧 Humidity: Not specified  \n\nSummary: Current weather in Delhi is warm with hazy sunshine."
+    },
+    {
+      "role": "user",
+      "content": "aajki news batao"
+    },
+    {
+      "role": "assistant",
+      "content": "आज की प्रमुख खबरें:\n\n1. **मध्य पूर्व संकट**: प्रधानमंत्री मोदी ने पिछले 48 घंटों में 8 विश्व नेताओं से बातचीत की है, जो कि मध्य पूर्व में चल रहे संकट के संदर्भ में महत्वपूर्ण है।\n\n2. **भूकंप**: ईरान में भूकंप के झटके महसूस किए गए हैं, जिससे वहां के हालात पर चिंता बढ़ गई है।\n\n3. **डुबई पर हमला**: ईरान द्वारा डुबई पर हमले की खबर भी सामने आई है, जो कि क्षेत्र में तनाव को बढ़ा सकता है।\n\nइन खबरों के बारे में अधिक जानकारी के लिए आप [Aaj Tak](https://www.aajtak.in/) या [India Today](https://www.indiatoday.in/) पर जा सकते हैं।"
+    },
+    {
+      "role": "user",
+      "content": "hinglish mai"
+    },
+    {
+      "role": "assistant",
+      "content": "Aaj ki pramukh khabrein:\n\n1. **Madhya Poorv Sankat**: Pradhan Mantri Modi ne pichle 48 ghanton mein 8 vishwa netaon se baatcheet ki hai, jo ki Madhya Poorv mein chal rahe sankat ke sandarbh mein mahatvapurn hai.\n\n2. **Bhookamp**: Iran mein bhookamp ke jhatke mehsoos kiye gaye hain, jisse wahan ke haalaton par chinta badh gayi hai.\n\n3. **Dubai par Hamla**: Iran dwara Dubai par hamle ki khabar bhi saamne aayi hai, jo ki kshetra mein tanav ko badha sakta hai.\n\nIn khabron ke baare mein adhik jaankari ke liye aap [Aaj Tak](https://www.aajtak.in/) ya [India Today](https://www.indiatoday.in"
+    },
+    {
+      "role": "user",
+      "content": "cybergenix security kya hai"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": "github",
+    "content": "CyberGenix Security ek cybersecurity company hai jo digital security solutions pradan karti hai. Ye company organizations ko unke digital assets, data, aur networks ki suraksha mein madad karti hai. CyberGenix Security ke kuch key offerings mein shamil hain:\n\n1. **Threat Assessment**: Cyber threats ki pehchaan aur unka analysis karna.\n2. **Vulnerability Management**: Systems aur networks ki kamzoriyaan dhoondhna aur unhe theek karna.\n3. **Incident Response**: Cyber attacks ke baad turant pratikriya dena aur damage control karna.\n4. **Security Audits**: Organizations ki security policies aur practices ka audit karna.\n5. **Training and Awareness**: Employees ko cybersecurity ke best practices ke liye training dena.\n\nAgar aapko CyberGenix Security ke baare mein aur jaankari chahiye, to unki official website ya unke customer",
+    "latencyMs": 3868,
+    "tokens": {
+      "total": 716,
+      "input": 516,
+      "output": 200
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "CyberGenix Security ek cybersecurity company hai jo digital security solutions pradan karti hai. Ye company organizations ko unke digital assets, data, aur networks ki suraksha mein madad karti hai. CyberGenix Security ke kuch key offerings mein shamil hain:\n\n1. **Threat Assessment**: Cyber threats ki pehchaan aur unka analysis karna.\n2. **Vulnerability Management**: Systems aur networks ki kamzoriyaan dhoondhna aur unhe theek karna.\n3. **Incident Response**: Cyber attacks ke baad turant pratikriya dena aur damage control karna.\n4. **Security Audits**: Organizations ki security policies aur practices ka audit karna.\n5. **Training and Awareness**: Employees ko cybersecurity ke best practices ke liye training dena.\n\nAgar aapko CyberGenix Security ke baare mein aur jaankari chahiye, to unki official website ya unke customer",
+      "latencyMs": 3868,
+      "tokens": {
+        "total": 716,
+        "input": 516,
+        "output": 200
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T23:20:18.323Z"
+}

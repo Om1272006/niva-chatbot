@@ -1,0 +1,39 @@
+{
+  "prompt_id": 52,
+  "messages": [
+    {
+      "role": "user",
+      "content": "what all you know about me"
+    }
+  ],
+  "metadata": {
+    "userId": "fda753aa-0e10-4119-a35c-7893dc09fcc3"
+  },
+  "best": {
+    "provider": "github",
+    "content": "I know that you are a student located in Mumbai with interests in AI and startups. If you have any specific questions or topics you'd like to discuss related to your studies or interests, feel free to ask!",
+    "latencyMs": 1929,
+    "tokens": {
+      "total": 172,
+      "input": 130,
+      "output": 42
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "I know that you are a student located in Mumbai with interests in AI and startups. If you have any specific questions or topics you'd like to discuss related to your studies or interests, feel free to ask!",
+      "latencyMs": 1929,
+      "tokens": {
+        "total": 172,
+        "input": 130,
+        "output": 42
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-04T09:07:10.547Z"
+}

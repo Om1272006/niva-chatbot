@@ -5,6 +5,8 @@ import { StarField } from "@/components/StarField";
 import { Mail, Lock, User, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/context/AuthContext";
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -12,8 +14,9 @@ const Auth = () => {
   const [agreed, setAgreed] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const navigate = useNavigate();
+  const { signInWithGoogle } = useAuth();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!agreed) {
       toast({ title: "Please agree to the Terms & Conditions", variant: "destructive" });
@@ -23,9 +26,36 @@ const Auth = () => {
       toast({ title: "Please fill in all fields", variant: "destructive" });
       return;
     }
-    // Placeholder — wire up backend later
-    toast({ title: isLogin ? "Login successful!" : "Account created!" });
-    navigate("/");
+    try {
+      if (isLogin) {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: form.email,
+          password: form.password,
+        });
+        if (error || !data.user) {
+          toast({ title: error?.message || "Authentication failed", variant: "destructive" });
+          return;
+        }
+        localStorage.setItem("niva_user_id", data.user.id);
+      } else {
+        const { data, error } = await supabase.auth.signUp({
+          email: form.email,
+          password: form.password,
+          options: { data: { name: form.name } },
+        });
+        if (error || !data.user) {
+          toast({ title: error?.message || "Sign up failed", variant: "destructive" });
+          return;
+        }
+        localStorage.setItem("niva_user_id", data.user.id);
+      }
+
+      toast({ title: isLogin ? "Login successful!" : "Account created!" });
+      navigate("/");
+    } catch (err) {
+      console.error(err);
+      toast({ title: "Something went wrong. Please try again.", variant: "destructive" });
+    }
   };
 
   const update = (key: string, value: string) => setForm((p) => ({ ...p, [key]: value }));
@@ -137,6 +167,39 @@ const Auth = () => {
               <ArrowRight size={16} />
             </button>
           </form>
+
+          <div className="mt-4 space-y-2">
+            <button
+              type="button"
+              onClick={signInWithGoogle}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-secondary/40 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-secondary"
+            >
+              Continue with Google
+            </button>
+            {isLogin && (
+              <button
+                type="button"
+                onClick={async () => {
+                  if (!form.email) {
+                    toast({ title: "Enter your email first", variant: "destructive" });
+                    return;
+                  }
+                  const { error } = await supabase.auth.signInWithOtp({
+                    email: form.email,
+                    options: { emailRedirectTo: window.location.origin },
+                  });
+                  if (error) {
+                    toast({ title: error.message, variant: "destructive" });
+                  } else {
+                    toast({ title: "Magic link sent to your email." });
+                  }
+                }}
+                className="w-full text-xs text-primary underline underline-offset-2"
+              >
+                Or sign in with magic link
+              </button>
+            )}
+          </div>
 
           {isLogin && (
             <p className="mt-4 text-center text-xs text-muted-foreground">

@@ -1,0 +1,37 @@
+{
+  "prompt_id": 18,
+  "messages": [
+    {
+      "role": "user",
+      "content": "what is the weather"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": "github",
+    "content": "📍 Location: Delhi, Delhi, India  \n🌡 Temperature: 30°C  \n☁ Condition: Hazy sunshine  \n💨 Wind: 13 km/h  \n💧 Humidity: Not specified  \n\nSummary: Current weather in Delhi is warm with hazy sunshine.",
+    "latencyMs": 4480,
+    "tokens": {
+      "total": 448,
+      "input": 391,
+      "output": 57
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "📍 Location: Delhi, Delhi, India  \n🌡 Temperature: 30°C  \n☁ Condition: Hazy sunshine  \n💨 Wind: 13 km/h  \n💧 Humidity: Not specified  \n\nSummary: Current weather in Delhi is warm with hazy sunshine.",
+      "latencyMs": 4480,
+      "tokens": {
+        "total": 448,
+        "input": 391,
+        "output": 57
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T23:19:07.976Z"
+}

@@ -1,0 +1,53 @@
+{
+  "prompt_id": 16,
+  "messages": [
+    {
+      "role": "user",
+      "content": "aajka weather kya hai"
+    },
+    {
+      "role": "assistant",
+      "content": "Mujhe maaf kijiye, lekin mujhe real-time weather updates nahi milte. Aap apne sheher ka mausam jaanne ke liye kisi weather website ya mobile app ka istemal kar sakte hain, jahan aapko sabse accurate aur up-to-date jaankari milegi."
+    },
+    {
+      "role": "user",
+      "content": "what is th weather"
+    },
+    {
+      "role": "assistant",
+      "content": "AI provider is currently unavailable. Please try again later."
+    },
+    {
+      "role": "user",
+      "content": "what is th weather"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": "github",
+    "content": "I'm unable to provide real-time weather updates. To check the current weather in your area, please use a weather website or a mobile app like Weather.com, AccuWeather, or your local news station's website.",
+    "latencyMs": 2781,
+    "tokens": {
+      "total": 159,
+      "input": 115,
+      "output": 44
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "I'm unable to provide real-time weather updates. To check the current weather in your area, please use a weather website or a mobile app like Weather.com, AccuWeather, or your local news station's website.",
+      "latencyMs": 2781,
+      "tokens": {
+        "total": 159,
+        "input": 115,
+        "output": 44
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T23:05:48.489Z"
+}

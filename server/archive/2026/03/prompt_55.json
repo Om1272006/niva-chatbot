@@ -1,0 +1,40 @@
+{
+  "prompt_id": 55,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Debugger attached.\n\n> server@1.0.0 dev\n> npx nodemon index.js\n\nDebugger attached.\nWaiting for the debugger to disconnect...\nDebugger attached.\nDebugger attached.\n[nodemon] 3.1.14\n[nodemon] to restart at any time, enter `rs`\n[nodemon] watching path(s): *.*\n[nodemon] watching extensions: js,cjs,mjs\n[nodemon] starting `node index.js`\nDebugger attached.\n[dotenv@17.3.1] injecting env (22) from .env -- tip: 🛡️ auth for agents: https://vestauth.com\n[dotenv@17.3.1] injecting env (0) from .env -- tip: ⚙️  specify custom .env file path with { path: '/cusstom/path/.env' }\n{\"level\":\"info\",\"message\":\"Server listening on port 5000\",\"meta\":{},\"timestamp\":\"2026-03-04T14:15:49.219Z\"}\n{\"level\":\"info\",\"message\":\"Orchestration started\",\"meta\":{\"metadata\":{\"userId\":\"d6c55bb6-51cd-4faf-bfbb-fe148828d897\",\"conversationId\":\"15890a8e-2f5d-4212-a60c-55d21c17fe71\"}},\"timestamp\":\"2026-03-04T14:18:05.186Z\"}\n{\"level\":\"warn\",\"message\":\"searchVectorMemory failed\",\"meta\":{\"error\":\"429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.\"},\"timestamp\":\"2026-03-04T14:18:14.851Z\"}    \n{\"level\":\"warn\",\"message\":\"Provider attempt failed\",\"meta\":{\"provider\":\"gemini\",\"error\":\"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent: [404 Not Found] models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.\"},\"timestamp\":\"2026-03-04T14:18:15.167Z\"}\n{\"level\":\"warn\",\"message\":\"Provider attempt failed\",\"meta\":{\"provider\":\"grok\",\"error\":\"Request failed with status code 400\"},\"timestamp\":\"2026-03-04T14:18:15.308Z\"}\n{\"level\":\"warn\",\"message\":\"Provider attempt failed\",\"meta\":{\"provider\":\"openai\",\"error\":\"429 You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.\"},\"timestamp\":\"2026-03-04T14:18:18.489Z\"}"
+    }
+  ],
+  "metadata": {
+    "userId": "d6c55bb6-51cd-4faf-bfbb-fe148828d897",
+    "conversationId": "8de0d217-f39b-441f-a892-dba1014661b3"
+  },
+  "best": {
+    "provider": "github",
+    "content": "It looks like you're encountering a few issues with your Node.js application. Here are some steps you can take to troubleshoot the warnings and errors you're seeing:\n\n1. **Quota Exceeded Error (429)**:\n   - The error message indicates that you've exceeded your API quota for the OpenAI service. Check your usage on the OpenAI dashboard and consider upgrading your plan if necessary. Make sure to manage your API calls to stay within your limits.\n\n2. **404 Not Found Error for Gemini**:\n   - The error regarding the Gemini model suggests that the model you are trying to access is either not available or not supported for the method you are using. You may need to verify the model name and ensure it is available in the API version you are using. You can call the `ListModels` endpoint to check available models.\n\n3. **Status Code 400 Error for Grok**:\n   - A 400 status code indicates a bad request. Review the request payload you are sending to the Grok provider to ensure it meets the expected format and requirements.\n\n4. **General Debugging Tips**:\n   - Make sure your `.env` file is correctly configured, as it seems there are warnings related to environment variables.\n   - Check the logs",
+    "latencyMs": 4381,
+    "tokens": {
+      "total": 997,
+      "input": 747,
+      "output": 250
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "It looks like you're encountering a few issues with your Node.js application. Here are some steps you can take to troubleshoot the warnings and errors you're seeing:\n\n1. **Quota Exceeded Error (429)**:\n   - The error message indicates that you've exceeded your API quota for the OpenAI service. Check your usage on the OpenAI dashboard and consider upgrading your plan if necessary. Make sure to manage your API calls to stay within your limits.\n\n2. **404 Not Found Error for Gemini**:\n   - The error regarding the Gemini model suggests that the model you are trying to access is either not available or not supported for the method you are using. You may need to verify the model name and ensure it is available in the API version you are using. You can call the `ListModels` endpoint to check available models.\n\n3. **Status Code 400 Error for Grok**:\n   - A 400 status code indicates a bad request. Review the request payload you are sending to the Grok provider to ensure it meets the expected format and requirements.\n\n4. **General Debugging Tips**:\n   - Make sure your `.env` file is correctly configured, as it seems there are warnings related to environment variables.\n   - Check the logs",
+      "latencyMs": 4381,
+      "tokens": {
+        "total": 997,
+        "input": 747,
+        "output": 250
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-04T14:19:10.868Z"
+}

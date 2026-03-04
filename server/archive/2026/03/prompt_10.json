@@ -1,0 +1,21 @@
+{
+  "prompt_id": 10,
+  "messages": [
+    {
+      "role": "user",
+      "content": "i want todays weather"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": null,
+    "content": "AI provider is currently unavailable. Please try again later.",
+    "latencyMs": null,
+    "tokens": null,
+    "estimatedCost": 0
+  },
+  "candidates": [],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T22:46:31.231Z"
+}

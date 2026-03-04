@@ -1,0 +1,77 @@
+{
+  "prompt_id": 13,
+  "messages": [
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "user",
+      "content": "kya hua"
+    },
+    {
+      "role": "user",
+      "content": "hii"
+    },
+    {
+      "role": "user",
+      "content": "hello"
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "assistant",
+      "content": "All AI providers are currently unavailable. Please try again later."
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "assistant",
+      "content": "All AI providers are currently unavailable. Please try again later."
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "assistant",
+      "content": "All AI providers are currently unavailable. Please try again later."
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! How can I assist you today?"
+    },
+    {
+      "role": "user",
+      "content": "i need todays weather"
+    },
+    {
+      "role": "assistant",
+      "content": "AI provider is currently unavailable. Please try again later."
+    },
+    {
+      "role": "user",
+      "content": "why?"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": null,
+    "content": "AI provider is currently unavailable. Please try again later.",
+    "latencyMs": null,
+    "tokens": null,
+    "estimatedCost": 0
+  },
+  "candidates": [],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T22:47:46.017Z"
+}

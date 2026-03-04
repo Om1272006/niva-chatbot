@@ -1,0 +1,37 @@
+{
+  "prompt_id": 5,
+  "messages": [
+    {
+      "role": "user",
+      "content": "hi"
+    },
+    {
+      "role": "user",
+      "content": "kya hua"
+    },
+    {
+      "role": "user",
+      "content": "hii"
+    },
+    {
+      "role": "user",
+      "content": "hello"
+    },
+    {
+      "role": "user",
+      "content": "hi"
+    }
+  ],
+  "metadata": {},
+  "best": {
+    "provider": null,
+    "content": "All AI providers are currently unavailable. Please try again later.",
+    "latencyMs": null,
+    "tokens": null,
+    "estimatedCost": 0
+  },
+  "candidates": [],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-03T21:50:00.637Z"
+}

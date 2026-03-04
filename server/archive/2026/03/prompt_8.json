@@ -1,0 +1,70 @@
+{
+  "prompt_id": 8,
+  "messages": [
+    {
+      "role": "user",
+      "content": "hi"
+    }
+  ],
+  "metadata": {
+    "compareMode": true
+  },
+  "best": {
+    "provider": "github",
+    "content": "Hello! How can I assist you today?",
+    "latencyMs": 3023,
+    "tokens": {
+      "total": 18,
+      "input": 8,
+      "output": 10
+    },
+    "estimatedCost": 0,
+    "score": {
+      "totalScore": 0.03,
+      "breakdown": {
+        "semanticSimilarity": 0,
+        "judgeScore": 0,
+        "structure": 0,
+        "clarity": 0.2,
+        "behaviorAdj": 0
+      }
+    }
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "Hello! How can I assist you today?",
+      "latencyMs": 3023,
+      "tokens": {
+        "total": 18,
+        "input": 8,
+        "output": 10
+      },
+      "estimatedCost": 0,
+      "score": {
+        "totalScore": 0.03,
+        "breakdown": {
+          "semanticSimilarity": 0,
+          "judgeScore": 0,
+          "structure": 0,
+          "clarity": 0.2,
+          "behaviorAdj": 0
+        }
+      }
+    }
+  ],
+  "scoring_details": {
+    "github": {
+      "totalScore": 0.03,
+      "breakdown": {
+        "semanticSimilarity": 0,
+        "judgeScore": 0,
+        "structure": 0,
+        "clarity": 0.2,
+        "behaviorAdj": 0
+      }
+    }
+  },
+  "total_cost": 0,
+  "timestamp": "2026-03-03T22:35:47.647Z"
+}

@@ -1,0 +1,39 @@
+{
+  "prompt_id": 44,
+  "messages": [
+    {
+      "role": "user",
+      "content": "I live in Mumbai"
+    }
+  ],
+  "metadata": {
+    "userId": "fda753aa-0e10-4119-a35c-7893dc09fcc3"
+  },
+  "best": {
+    "provider": "github",
+    "content": "Yes, the sentence \"I live in Mumbai in India\" is correct. Mumbai is a major city in India, known for its vibrant culture, economy, and diversity. If you have any specific questions about living in Mumbai or need information about the city, feel free to ask!",
+    "latencyMs": 1894,
+    "tokens": {
+      "total": 426,
+      "input": 369,
+      "output": 57
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "Yes, the sentence \"I live in Mumbai in India\" is correct. Mumbai is a major city in India, known for its vibrant culture, economy, and diversity. If you have any specific questions about living in Mumbai or need information about the city, feel free to ask!",
+      "latencyMs": 1894,
+      "tokens": {
+        "total": 426,
+        "input": 369,
+        "output": 57
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-04T08:56:22.992Z"
+}

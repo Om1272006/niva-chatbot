@@ -1,0 +1,40 @@
+{
+  "prompt_id": 53,
+  "messages": [
+    {
+      "role": "user",
+      "content": "I live in Delhi\nI am a computer science student\nI want to build AI startups"
+    }
+  ],
+  "metadata": {
+    "userId": "fda753aa-0e10-4119-a35c-7893dc09fcc3",
+    "conversationId": "0da52eeb-3647-4d91-8564-2a27b187ce20"
+  },
+  "best": {
+    "provider": "github",
+    "content": "Starting your own AI startup in India as a college student can be an exciting journey. Here are some key steps to consider:\n\n1. **Identify a Problem**: Start by identifying a specific problem that you are passionate about solving. This could be in areas like healthcare, education, finance, or any sector where AI can provide innovative solutions.\n\n2. **Research and Learn**: Familiarize yourself with the AI landscape in India. Look into existing AI startups, their business models, and the technologies they use. Resources like Great Learning and Google for Startups provide insights into successful AI ventures.\n\n3. **Build Skills**: Enhance your technical skills in AI and machine learning. Online courses, workshops, and hackathons can be great ways to gain practical experience.\n\n4. **Network**: Connect with other entrepreneurs, mentors, and industry professionals. Networking can open doors to collaborations, funding opportunities, and valuable advice.\n\n5. **Create a Prototype**: Once you have a solid idea, start working on a prototype or minimum viable product (MVP). This will help you test your concept and gather feedback.\n\n6. **Funding and Business Plan**: Look into potential funding sources such as angel investors, venture capital, or government grants. Prepare a",
+    "latencyMs": 4980,
+    "tokens": {
+      "total": 647,
+      "input": 397,
+      "output": 250
+    },
+    "estimatedCost": 0
+  },
+  "candidates": [
+    {
+      "provider": "github",
+      "content": "Starting your own AI startup in India as a college student can be an exciting journey. Here are some key steps to consider:\n\n1. **Identify a Problem**: Start by identifying a specific problem that you are passionate about solving. This could be in areas like healthcare, education, finance, or any sector where AI can provide innovative solutions.\n\n2. **Research and Learn**: Familiarize yourself with the AI landscape in India. Look into existing AI startups, their business models, and the technologies they use. Resources like Great Learning and Google for Startups provide insights into successful AI ventures.\n\n3. **Build Skills**: Enhance your technical skills in AI and machine learning. Online courses, workshops, and hackathons can be great ways to gain practical experience.\n\n4. **Network**: Connect with other entrepreneurs, mentors, and industry professionals. Networking can open doors to collaborations, funding opportunities, and valuable advice.\n\n5. **Create a Prototype**: Once you have a solid idea, start working on a prototype or minimum viable product (MVP). This will help you test your concept and gather feedback.\n\n6. **Funding and Business Plan**: Look into potential funding sources such as angel investors, venture capital, or government grants. Prepare a",
+      "latencyMs": 4980,
+      "tokens": {
+        "total": 647,
+        "input": 397,
+        "output": 250
+      },
+      "estimatedCost": 0
+    }
+  ],
+  "scoring_details": {},
+  "total_cost": 0,
+  "timestamp": "2026-03-04T10:04:23.304Z"
+}
